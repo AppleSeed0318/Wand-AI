@@ -6,13 +6,20 @@ A comprehensive AI-powered system featuring multi-agent orchestration and intell
 
 This project consists of two main challenges:
 
-### Challenge: Multi-Agent Task Orchestration
+### Challenge 1: Multi-Agent Task Orchestration
 An intelligent multi-agent system that can plan, execute, and aggregate complex tasks using specialized AI agents:
 - **Planner Agent**: Breaks down complex tasks into manageable subtasks
 - **Data Agent**: Performs data analysis and statistical operations
 - **Chart Agent**: Creates visualizations and charts
 - **Financial Agent**: Handles financial analysis and market research
 - **Aggregator Agent**: Combines results from all agents into comprehensive reports
+
+### Challenge 2: AI-Powered Knowledge Base Search & Enrichment
+An intelligent document search system with AI-generated answers and automatic enrichment:
+- **Document Processing**: Upload and process PDF, DOCX, TXT, and HTML files
+- **Vector Search**: Semantic search using ChromaDB and sentence transformers
+- **AI Answer Generation**: RAG-powered responses with confidence scoring
+- **Auto-Enrichment**: Automatic knowledge base enhancement based on missing information
 
 ## 📋 Prerequisites
 
@@ -53,9 +60,12 @@ python -m pytest -v
 
 ### Run Tests for Specific Challenge
 ```bash
-# Challenge (Multi-Agent System)
+# Challenge 1 (Multi-Agent System)
 python -m pytest challenge1/tests/ -v
 
+# Challenge 2 (Knowledge Base)
+python -m pytest challenge2/tests/ -v
+```
 
 ### Run Tests with Coverage Report
 ```bash
@@ -91,18 +101,32 @@ python -m pytest -n auto
 
 The test suite includes **361 comprehensive tests** covering:
 
-### Challenge Tests (200+ tests)
+### Challenge 1 Tests (200+ tests)
 - **Agent Tests**: Individual agent functionality and behavior
 - **Integration Tests**: Multi-agent orchestration and communication
 - **API Tests**: FastAPI endpoints and WebSocket connections
 - **Model Tests**: Data validation and serialization
 - **Tool Tests**: Python execution, web search, and data analysis
 
+### Challenge 2 Tests (160+ tests)
+- **Knowledge Base Tests**: Document processing and vector storage
+- **RAG Pipeline Tests**: AI answer generation and completeness checking
+- **Enrichment Service Tests**: Auto-enrichment and web search
+- **API Tests**: FastAPI endpoints for document management
+- **Model Tests**: Pydantic model validation
+
 ## 🏃‍♂️ Running the Applications
 
-### Challenge: Multi-Agent System
+### Challenge 1: Multi-Agent System
 ```bash
 cd challenge1
+python main.py
+```
+Access the API at: `http://localhost:8000`
+
+### Challenge 2: Knowledge Base System
+```bash
+cd challenge2
 python main.py
 ```
 Access the API at: `http://localhost:8000`
@@ -119,9 +143,20 @@ Wand-AI-/
 │   │   ├── chart_agent.py
 │   │   ├── financial_agent.py
 │   │   └── aggregator_agent.py
-│   ├── tests/                    # Challenge tests
+│   ├── tests/                    # Challenge 1 tests
 │   ├── main.py                   # FastAPI application
 │   ├── orchestrator.py           # Task orchestration
+│   ├── models.py                 # Data models
+│   └── config.py                 # Configuration
+├── challenge2/                   # Knowledge Base System
+│   ├── data/                     # Document storage
+│   │   ├── chromadb/            # Vector database
+│   │   └── documents/           # Uploaded documents
+│   ├── tests/                    # Challenge 2 tests
+│   ├── main.py                   # FastAPI application
+│   ├── knowledge_base.py         # Document processing
+│   ├── rag_pipeline.py          # RAG implementation
+│   ├── enrichment_service.py    # Auto-enrichment
 │   ├── models.py                 # Data models
 │   └── config.py                 # Configuration
 ├── data/                         # Shared data directory
@@ -134,7 +169,7 @@ Wand-AI-/
 ## 🔧 Configuration
 
 ### Test Configuration (pytest.ini)
-- **Test Paths**: `challenge1/tests`
+- **Test Paths**: `challenge1/tests` and `challenge2/tests`
 - **Coverage**: 100% coverage requirement
 - **Markers**: Unit, integration, API, agent, RAG, and knowledge base tests
 - **Output**: Verbose with HTML coverage reports
